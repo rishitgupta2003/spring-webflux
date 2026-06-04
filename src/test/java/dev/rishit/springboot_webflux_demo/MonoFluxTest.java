@@ -12,7 +12,7 @@ public class MonoFluxTest {
                 .then(Mono.<String>error(new RuntimeException("Exception Occurred")))
                 .log();
 
-        monoString.subscribe(System.out::println, (e) -> System.out.println(e.getMessage()));
+        monoString.subscribe(System.out::println, e -> System.out.println(e.getMessage()));
     }
 
     @Test
@@ -22,6 +22,6 @@ public class MonoFluxTest {
                 .concatWithValues("Rakesh")
                 .log();
 
-        fluxString.subscribe(System.out::println, (e) -> System.out.println(e.getMessage()));
+        fluxString.subscribe(System.out::println, e -> System.out.println(e.getMessage()));
     }
 }
